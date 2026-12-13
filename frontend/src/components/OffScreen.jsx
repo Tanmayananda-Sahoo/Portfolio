@@ -1,4 +1,3 @@
-import React from 'react'
 import CardScatter from "./CardScatter.jsx";
 
 const dates = [

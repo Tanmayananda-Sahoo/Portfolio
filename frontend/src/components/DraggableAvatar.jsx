@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 
 // Adjust this import to point at your actual profile photo
 import avatarImg from '../assets/me.jpg';
@@ -43,7 +43,7 @@ const DraggableAvatar = () => {
     // flex-col + real elements (instead of an absolutely-positioned hint)
     // so the "drag me" arrow always has its own reserved space and can't get clipped
     <div className="flex flex-col mb-10">
-      <div className="flex items-start gap-0.5 mb-3 text-[13px] italic text-neutral-500 pointer-events-none select-none">
+      <div className="flex items-start gap-0.5 mb-3 text-[13px] italic text-(--muted) pointer-events-none select-none">
         <span className="mt-0.5">drag me</span>
         <svg
           width="22"
@@ -51,7 +51,7 @@ const DraggableAvatar = () => {
           viewBox="0 0 22 30"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          className="text-neutral-500 overflow-visible"
+          className="text-(--muted) overflow-visible"
         >
           <path
             d="M1 5C6 0 15 2 12 7C9 12 3 9 6 6C10 2 19 5 17 14C16 19 14 23 16 29"
@@ -63,7 +63,7 @@ const DraggableAvatar = () => {
       </div>
 
       <div className="relative w-[84px] h-[84px]">
-        <div className="absolute inset-0 rounded-[28px] bg-white/5 flex items-center justify-center font-medium text-base text-neutral-500 select-none">
+        <div className="absolute inset-0 rounded-[28px] bg-(--surface) flex items-center justify-center font-medium text-base text-(--muted) select-none">
           <span>{INITIALS}</span>
         </div>
         <img

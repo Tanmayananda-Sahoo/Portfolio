@@ -1,18 +1,41 @@
-import React from 'react'
-import { Volume2 , Moon } from "lucide-react";
-import { Link } from "react-router-dom";
+import { Link } from 'react-router-dom'
+import { Moon, Sun, Volume2, VolumeX } from 'lucide-react'
+import { useSettings } from '../hooks/useSettings.js'
+import { hoverAudio } from '../utils/SoundPlay.js'
 
+// Icons show the CURRENT state; the tooltip / aria-label describes the action.
 const Navbar = () => {
+  const { theme, muted, toggleTheme, toggleMute } = useSettings()
+  const isDark = theme === 'dark'
+
   return (
-    <div className='navbar'>
-        <div className="nav-left">
-            <Link to="/" style={{ textDecoration: "none" }}><span className="nav-logo">EN</span></Link>
-        </div>
-        <div className="nav-right">
-            <Link to="/writeups" className="nav-btn" style={{ textDecoration: "none", borderRadius: "999px", fontSize: "smaller", color: "#77777C" }}>writeups</Link>
-            <span className="nav-btn"><Moon className="nav-icon" color={'#77777C'} size={20}/></span>
-        </div>
-    </div>
+    <header className="navbar">
+      <Link to="/" className="nav-logo" aria-label="Home" onMouseEnter={hoverAudio}>EN</Link>
+      <nav className="nav-right">
+        <Link to="/writeups" className="nav-text-link" onMouseEnter={hoverAudio}>writeups</Link>
+        <button
+          type="button"
+          className="nav-btn"
+          onClick={toggleMute}
+          onMouseEnter={hoverAudio}
+          aria-label={muted ? 'Unmute sound' : 'Mute sound'}
+          title={muted ? 'Unmute sound' : 'Mute sound'}
+          aria-pressed={muted}
+        >
+          {muted ? <VolumeX className="nav-icon" size={18} /> : <Volume2 className="nav-icon" size={18} />}
+        </button>
+        <button
+          type="button"
+          className="nav-btn"
+          onClick={toggleTheme}
+          onMouseEnter={hoverAudio}
+          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+        >
+          {isDark ? <Moon className="nav-icon" size={18} /> : <Sun className="nav-icon" size={18} />}
+        </button>
+      </nav>
+    </header>
   )
 }
 

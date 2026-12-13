@@ -29,7 +29,7 @@
   width: var(--card-w);
   height: var(--card-h);
   border-radius: 3px;
-  background: #1A1A20;
+  background: var(--surface);
   /* border: 1px solid var(--card-edge); */
   box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
   /* padding: clamp(9px, 2.4vw, 16px) clamp(8px, 2.2vw, 15px); */

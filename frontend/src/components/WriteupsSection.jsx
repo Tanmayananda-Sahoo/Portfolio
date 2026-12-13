@@ -1,4 +1,3 @@
-import React from 'react'
 import { Link } from 'react-router-dom'
 import { hoverAudio } from '../utils/SoundPlay.js'
 import { writeups } from '../data/writeups.js'

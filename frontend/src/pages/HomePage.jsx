@@ -1,4 +1,3 @@
-import React from 'react'
 import HomePageContent from '../components/HomePageContent.jsx'
 import Navbar from '../components/Navbar.jsx'
 

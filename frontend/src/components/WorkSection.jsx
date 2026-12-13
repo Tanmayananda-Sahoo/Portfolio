@@ -1,6 +1,4 @@
-import React from 'react'
 import {clickAudio, hoverAudio} from '../utils/SoundPlay.js';
-import {Link} from 'react-router-dom';
 
 const WorkSection = () => {
     const works = [
@@ -35,9 +33,9 @@ const WorkSection = () => {
             </div>
             <div className="work-section-table">
                 {
-                    works.map((elem, idx) => {
+                    works.map((elem) => {
                         return (
-                            <div className="work-section-column">
+                            <div className="work-section-column" key={elem.href}>
                                 <div className="year">
                                     <p>{elem.year}</p>
                                 </div>
@@ -45,7 +43,7 @@ const WorkSection = () => {
                                     {elem.title}
                                 </div>
                                 <div className="status" onMouseEnter={hoverAudio} onClick={clickAudio}>
-                                    <Link to={`https://${elem.href}`} target='_blank' className='status-links'>{elem.status}</Link>
+                                    <a href={`https://${elem.href}`} target="_blank" rel="noopener noreferrer" className="status-links">{elem.status}</a>
                                 </div>
                             </div>
                         )
