@@ -277,3 +277,47 @@
     opacity: 0;
   }
 }
+
+/* ---------- Writeups ---------- */
+.writeup-link { text-decoration: none; }
+.writeup-link:hover, .writeup-all:hover { color: #86A1F8; }
+.writeup-all {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-size: small;
+  color: #77777C;
+  text-decoration: none;
+  transition: color 0.2s ease-in-out;
+}
+.writeup-filter { cursor: pointer; }
+.writeup-filter.active { color: white; border-color: #86A1F8; }
+.writeup-row {
+  display: block;
+  padding: 0.9rem 0;
+  border-top: 1px solid #2A2A2E;
+  text-decoration: none;
+}
+.writeup-row:hover .writeup-row-title { color: #86A1F8; }
+.writeup-row-top { display: flex; justify-content: space-between; gap: 1rem; font-size: small; }
+.writeup-row-summary { font-size: smaller; color: #77777C; padding: 0.3rem 0 0.5rem; }
+.writeup-row-meta { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+.writeup-body { font-size: smaller; line-height: 1.7; padding-bottom: 1rem; }
+.writeup-body h1, .writeup-body h2, .writeup-body h3 { font-weight: 400; margin: 1.6rem 0 0.6rem; }
+.writeup-body h2 { font-size: 1.05rem; border-bottom: 1px solid #2A2A2E; padding-bottom: 0.3rem; }
+.writeup-body h3 { font-size: 0.95rem; color: #BBBBC2; }
+.writeup-body p { margin-bottom: 0.8rem; }
+.writeup-body ul, .writeup-body ol { margin: 0 0 0.8rem 1.2rem; }
+.writeup-body li { margin-bottom: 0.25rem; }
+.writeup-body a { color: #86A1F8; text-decoration: none; border-bottom: 1px solid #2A2A2E; }
+.writeup-body img { max-width: 100%; border: 1px solid #2A2A2E; border-radius: 0.3rem; margin: 0.5rem 0; }
+.writeup-body blockquote { border-left: 2px solid #2A2A2E; padding-left: 0.8rem; color: #77777C; margin-bottom: 0.8rem; }
+.writeup-body code { font-family: monospace; background: #161619; border: 1px solid #2A2A2E; padding: 0.05rem 0.25rem; border-radius: 0.25rem; }
+.writeup-body pre { background: #161619; border: 1px solid #2A2A2E; border-radius: 0.3rem; padding: 0.8rem; overflow-x: auto; margin-bottom: 1rem; }
+.writeup-body pre code { background: none; border: none; padding: 0; }
+.writeup-body table { border-collapse: collapse; margin-bottom: 1rem; display: block; overflow-x: auto; }
+.writeup-body th, .writeup-body td { border: 1px solid #2A2A2E; padding: 0.3rem 0.6rem; text-align: left; }
+
+@media (max-width: 900px) {
+  .page-content { width: 90%; }
+}

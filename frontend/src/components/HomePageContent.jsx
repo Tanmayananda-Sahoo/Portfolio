@@ -4,6 +4,7 @@ import "slot-text/style.css";
 import { SlotText } from "slot-text/react";
 import { chromatic } from "slot-text";
 import WorkSection from '../components/WorkSection.jsx'
+import WriteupsSection from '../components/WriteupsSection.jsx'
 import OffScreen from './OffScreen.jsx';
 import { hoverAudio } from '../utils/SoundPlay.js';
 import { Link } from 'react-router-dom';
@@ -69,6 +70,7 @@ const HomePageContent = () => {
           </a>
         </div>
         <WorkSection />
+        <WriteupsSection />
         <OffScreen />
         <FooterSection />
       </div>

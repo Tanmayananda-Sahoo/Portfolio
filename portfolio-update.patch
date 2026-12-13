@@ -1,0 +1,1371 @@
+diff --git a/frontend/index.html b/frontend/index.html
+index f94d687..0457b48 100644
+--- a/frontend/index.html
++++ b/frontend/index.html
+@@ -1,10 +1,17 @@
+ <!doctype html>
+-<html lang="en">
++<html lang="en" data-theme="dark">
+   <head>
+     <meta charset="UTF-8" />
+     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>frontend</title>
++    <meta name="description" content="Tanmayananda Sahoo - cybersecurity student focused on application security and VAPT. Projects and writeups." />
++    <title>Tanmayy | Cybersecurity</title>
++    <script>
++      try {
++        var t = localStorage.getItem('theme');
++        if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
++      } catch (e) {}
++    </script>
+   </head>
+   <body>
+     <div id="root"></div>
+diff --git a/frontend/package.json b/frontend/package.json
+index 0647332..4a82f44 100644
+--- a/frontend/package.json
++++ b/frontend/package.json
+@@ -15,7 +15,9 @@
+     "lucide-react": "^1.24.0",
+     "react": "^19.2.7",
+     "react-dom": "^19.2.7",
++    "react-markdown": "^10.1.0",
+     "react-router-dom": "^7.18.1",
++    "remark-gfm": "^4.0.1",
+     "slot-text": "^0.3.3",
+     "tailwindcss": "^4.3.3"
+   },
+diff --git a/frontend/src/App.css b/frontend/src/App.css
+deleted file mode 100644
+index e69de29..0000000
+diff --git a/frontend/src/App.jsx b/frontend/src/App.jsx
+deleted file mode 100644
+index 9e71a0b..0000000
+--- a/frontend/src/App.jsx
++++ /dev/null
+@@ -1,11 +0,0 @@
+-import React from 'react'
+-
+-const App = () => {
+-  return (
+-    <div>
+-      
+-    </div>
+-  )
+-}
+-
+-export default App
+diff --git a/frontend/src/components/CardScatter.css b/frontend/src/components/CardScatter.css
+index 6235d9d..00e9c9e 100644
+--- a/frontend/src/components/CardScatter.css
++++ b/frontend/src/components/CardScatter.css
+@@ -29,7 +29,7 @@
+   width: var(--card-w);
+   height: var(--card-h);
+   border-radius: 3px;
+-  background: #1A1A20;
++  background: var(--surface);
+   /* border: 1px solid var(--card-edge); */
+   box-shadow: 0 10px 24px -10px rgba(0, 0, 0, 0.6);
+   /* padding: clamp(9px, 2.4vw, 16px) clamp(8px, 2.2vw, 15px); */
+diff --git a/frontend/src/components/DraggableAvatar.jsx b/frontend/src/components/DraggableAvatar.jsx
+index c355acd..5839dc3 100644
+--- a/frontend/src/components/DraggableAvatar.jsx
++++ b/frontend/src/components/DraggableAvatar.jsx
+@@ -1,4 +1,4 @@
+-import React, { useRef, useState } from 'react';
++import { useRef, useState } from 'react';
+ 
+ // Adjust this import to point at your actual profile photo
+ import avatarImg from '../assets/me.jpg';
+@@ -43,7 +43,7 @@ const DraggableAvatar = () => {
+     // flex-col + real elements (instead of an absolutely-positioned hint)
+     // so the "drag me" arrow always has its own reserved space and can't get clipped
+     <div className="flex flex-col mb-10">
+-      <div className="flex items-start gap-0.5 mb-3 text-[13px] italic text-neutral-500 pointer-events-none select-none">
++      <div className="flex items-start gap-0.5 mb-3 text-[13px] italic text-(--muted) pointer-events-none select-none">
+         <span className="mt-0.5">drag me</span>
+         <svg
+           width="22"
+@@ -51,7 +51,7 @@ const DraggableAvatar = () => {
+           viewBox="0 0 22 30"
+           fill="none"
+           xmlns="http://www.w3.org/2000/svg"
+-          className="text-neutral-500 overflow-visible"
++          className="text-(--muted) overflow-visible"
+         >
+           <path
+             d="M1 5C6 0 15 2 12 7C9 12 3 9 6 6C10 2 19 5 17 14C16 19 14 23 16 29"
+@@ -63,7 +63,7 @@ const DraggableAvatar = () => {
+       </div>
+ 
+       <div className="relative w-[84px] h-[84px]">
+-        <div className="absolute inset-0 rounded-[28px] bg-white/5 flex items-center justify-center font-medium text-base text-neutral-500 select-none">
++        <div className="absolute inset-0 rounded-[28px] bg-(--surface) flex items-center justify-center font-medium text-base text-(--muted) select-none">
+           <span>{INITIALS}</span>
+         </div>
+         <img
+diff --git a/frontend/src/components/FooterSection.jsx b/frontend/src/components/FooterSection.jsx
+index 12d5c11..2871345 100644
+--- a/frontend/src/components/FooterSection.jsx
++++ b/frontend/src/components/FooterSection.jsx
+@@ -1,43 +1,9 @@
+ import React from 'react'
+-import {clickAudio, hoverAudio} from "../utils/SoundPlay.js";
++import { clickAudio, hoverAudio } from '../utils/SoundPlay.js'
+ 
+-const FooterSection = () => {
+-  const [currentTime, setCurrentTime] = React.useState(new Date().toLocaleTimeString());
+-
+-  const clickLink = (tag)=> {
+-    clickAudio();
+-    switch(tag) {
+-      case "Leetcode":
+-        window.open("https://leetcode.com/u/Tanmayananda_Sahoo/", "_blank");
+-      case "Github":
+-        window.open("https://github.com/Tanmayananda-Sahoo", "_blank");
+-      case "LinkedIn":
+-        window.open("https://linkedin.com/in/tanmayananda-sahoo", "_blank");
+-      case "Gmail":
+-        window.open("mailto:boyvector06@gmail.com?subject=Portfolio Inquiry&body=Hi Tanmay,%0A%0AI came across your portfolio...", "_blank");
+-      case "Whatsapp":
+-        window.open("https://wa.me/9078959940?text=Hi%20Tanmay,%20I%20visited%20your%20portfolio!", "_blank");
+-    }
+-  }
+-  React.useEffect(() => {
+-    const timer = setInterval(() => {
+-      setCurrentTime(new Date().toLocaleTimeString());
+-    }, 1000);
+-    return () => clearInterval(timer);
+-  }, []);
+-  return (
+-    <div className='footer-section'>
+-      <div className="left-footer">
+-        <div className="time"><span style={{ fontWeight: 'bold' }}>{currentTime}</span> in India</div>
+-        <div className="footer-text">this is the <span>office</span>. you get every <span>details</span> here about me.<br></br>access all the social media below.</div>
+-        <div className="social-medias">
+-          <div 
+-          className="linked-in social-media-icons" 
+-          title='linked-in'
+-          onMouseEnter={hoverAudio}
+-          onClick={() => clickLink("LinkedIn")}
+-          >
+-            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-brand-linkedin">
++const socials = [
++  { label: 'LinkedIn', href: 'https://linkedin.com/in/tanmayananda-sahoo', icon: (
++    <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+               <path d="M8 11v5" />
+               <path d="M8 8v.01" />
+@@ -45,58 +11,70 @@ const FooterSection = () => {
+               <path d="M16 16v-3a2 2 0 1 0 -4 0" />
+               <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" />
+             </svg>
+-          </div>
+-          <div 
+-          className="github social-media-icons" 
+-          title='github'
+-          onMouseEnter={hoverAudio}
+-          onClick={() => clickLink("Github")}
+-          >
+-            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-brand-github">
++  ) },
++  { label: 'GitHub', href: 'https://github.com/Tanmayananda-Sahoo', icon: (
++    <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+               <path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" />
+             </svg>
+-          </div>
+-          <div 
+-          className="mail social-media-icons" 
+-          title='mail'
+-          onMouseEnter={hoverAudio}
+-          onClick={() => clickLink("Gmail")}
+-          >
+-            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-mail">
++  ) },
++  { label: 'Email', href: 'mailto:boyvector06@gmail.com?subject=Portfolio Inquiry&body=Hi Tanmay,%0A%0AI came across your portfolio...', icon: (
++    <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+               <path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" />
+               <path d="M3 7l9 6l9 -6" />
+             </svg>
+-          </div>
+-          <div 
+-          className="whatsapp social-media-icons" 
+-          title='whatsapp'
+-          onMouseEnter={hoverAudio}
+-          onClick={() => clickLink("Whatsapp")}
+-          >
+-            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-brand-whatsapp">
++  ) },
++  { label: 'WhatsApp', href: 'https://wa.me/9078959940?text=Hi%20Tanmay,%20I%20visited%20your%20portfolio!', icon: (
++    <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+               <path d="M3 21l1.65 -3.8a9 9 0 1 1 3.4 2.9l-5.05 .9" />
+               <path d="M9 10a.5 .5 0 0 0 1 0v-1a.5 .5 0 0 0 -1 0v1a5 5 0 0 0 5 5h1a.5 .5 0 0 0 0 -1h-1a.5 .5 0 0 0 0 1" />
+             </svg>
+-          </div>
+-          <div 
+-          className="leet-code social-media-icons" 
+-          title='leet-code'
+-          onMouseEnter={hoverAudio}
+-          onClick={() => clickLink("Leetcode")}
+-          >
+-            <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" className="icon icon-tabler icons-tabler-outline icon-tabler-brand-leetcode">
++  ) },
++  { label: 'LeetCode', href: 'https://leetcode.com/u/Tanmayananda_Sahoo/', icon: (
++    <svg xmlns="http://www.w3.org/2000/svg" width={24} height={24} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={0.8} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+               <path stroke="none" d="M0 0h24v24H0z" fill="none" />
+               <path d="M12 13h7.5" />
+               <path d="M9.424 7.268l4.999 -4.999" />
+               <path d="M16.633 16.644l-2.402 2.415a3.189 3.189 0 0 1 -4.524 0l-3.77 -3.787a3.223 3.223 0 0 1 0 -4.544l3.77 -3.787a3.189 3.189 0 0 1 4.524 0l2.302 2.313" />
+             </svg>
+-          </div>
+-        </div>
++  ) },
++]
++
++const FooterSection = () => {
++  const [currentTime, setCurrentTime] = React.useState(() => new Date().toLocaleTimeString())
++
++  React.useEffect(() => {
++    const timer = setInterval(() => setCurrentTime(new Date().toLocaleTimeString()), 1000)
++    return () => clearInterval(timer)
++  }, [])
++
++  return (
++    <footer className="footer-section">
++      <div className="time"><span className="strong">{currentTime}</span> in India</div>
++      <p className="footer-text">
++        this is the <span>office</span>. you get every <span>detail</span> here about me.<br />
++        access all the social media below.
++      </p>
++      <div className="social-medias">
++        {socials.map(({ label, href, icon }) => (
++          <a
++            key={label}
++            href={href}
++            target="_blank"
++            rel="noopener noreferrer"
++            className="social-media-icons"
++            title={label}
++            aria-label={label}
++            onMouseEnter={hoverAudio}
++            onClick={clickAudio}
++          >
++            {icon}
++          </a>
++        ))}
+       </div>
+-    </div>
++    </footer>
+   )
+ }
+ 
+diff --git a/frontend/src/components/HomePageContent.jsx b/frontend/src/components/HomePageContent.jsx
+index ec27c33..56a5b3b 100644
+--- a/frontend/src/components/HomePageContent.jsx
++++ b/frontend/src/components/HomePageContent.jsx
+@@ -2,20 +2,24 @@ import React from 'react'
+ import FooterSection from '../components/FooterSection.jsx'
+ import "slot-text/style.css";
+ import { SlotText } from "slot-text/react";
+-import { chromatic } from "slot-text";
+ import WorkSection from '../components/WorkSection.jsx'
++import WriteupsSection from '../components/WriteupsSection.jsx'
+ import OffScreen from './OffScreen.jsx';
+ import { hoverAudio } from '../utils/SoundPlay.js';
+ import { Link } from 'react-router-dom';
+ import DraggableAvatar from '../components/DraggableAvatar.jsx';
+ import { FileText } from 'lucide-react';
++import { useSettings } from '../hooks/useSettings.js';
+ 
+ const HomePageContent = () => {
++  const { theme } = useSettings();
+   const [japanese, setJapanese] = React.useState(true);
+-  setTimeout(() => {
+-    if (japanese) setJapanese(false)
+-    else setJapanese(true)
+-  }, 3000)
++
++  React.useEffect(() => {
++    const id = setInterval(() => setJapanese((j) => !j), 3000);
++    return () => clearInterval(id);
++  }, []);
++
+   return (
+     <>
+       <div className='page-content'>
+@@ -23,13 +27,13 @@ const HomePageContent = () => {
+         <h4 className='home-page-header relative z-10'>
+           <SlotText
+             text={japanese ? "タンマイ" : "Tanmayy"}
+-            options={{ direction: japanese ? "up" : "down", color: "white" }}
++            options={{ direction: japanese ? "up" : "down", color: theme === "dark" ? "white" : "#3B5BDB" }}
+           />
+         </h4>
+         <div className="home-page-sub-header">
+           <p className="home-page-subheader">Updated On 13 Jul 2026</p>
+           <div className="nav-subheader-btn">
+-            <span class="live-dot"></span>
++            <span className="live-dot"></span>
+             <span>currently learning</span>
+           </div>
+         </div>
+@@ -37,30 +41,30 @@ const HomePageContent = () => {
+           <p>I'm a cybersecurity enthusiast focused on understanding how systems break — and how to secure them before they do. Most of my work revolves around application security, network security, and Linux systems, where I focus on finding real vulnerabilities and building tools that help detect and fix them. I believe the best way to learn security is hands-on: attacking deliberately vulnerable systems, auditing real configurations, and building my own tooling from scratch. You can check my projects on <span><Link to="https://github.com/Tanmayananda-Sahoo" style={{ "textDecoration": "none" }} target="_blank" >Github</Link></span></p>
+           <p>I've spent time going deep into the OWASP API Security Top 10 — JWT attacks, BOLA/IDOR, BFLA, mass assignment, injection flaws, business logic abuse, GraphQL abuse, and SSRF — practicing exploitation and mitigation against a vulnerable API I built myself. I've also worked through PortSwigger's Web Security Academy and rooms on TryHackMe and Hack The Box, alongside coursework in web security fundamentals.</p>
+           <p>I've built projects ranging from an explainable AI system that helps SOC analysts triage intrusion alerts, to a Linux security audit scanner for catching misconfigurations, to a Python-based network vulnerability scanner for host and service discovery. I'm always exploring tools like Burp Suite, Wireshark, and Nmap, and I care about understanding not just how attacks work, but how to reason about risk and communicate findings clearly.</p>
+-          <p>Currently, I'm looking for internships and opportunities in Cybersecurity — application security, SOC/analyst work, or offensive security — where I can contribute, learn from experienced practitioners, and keep building meaningful, hands-on projects. If you're working on something interesting — or just want to talk security — feel free to reach out on <span><Link to="https://linkedin.com" target="_blank" style={{ 'textDecoration': 'none' }}>LinkedIn</Link></span>.</p>
++          <p>Currently, I'm looking for internships and opportunities in Cybersecurity — application security, SOC/analyst work, or offensive security — where I can contribute, learn from experienced practitioners, and keep building meaningful, hands-on projects. If you're working on something interesting — or just want to talk security — feel free to reach out on <span><Link to="https://linkedin.com/in/tanmayananda-sahoo" target="_blank" style={{ 'textDecoration': 'none' }}>LinkedIn</Link></span>.</p>
+         </div>
+ 
+         <div className="home-page-tags-container">
+           <div
+             className="home-page-tags"
+             onMouseEnter={hoverAudio}
+-          ><span style={{ color: 'white', fontWeight: 'semibold' }}>22</span> repos</div>
++          ><span className="strong">22</span> repos</div>
+           <span
+             className="home-page-tags"
+-            onMouseEnter={hoverAudio}><span style={{ color: 'white', fontWeight: 'semibold' }}>~1k</span> commits</span>
++            onMouseEnter={hoverAudio}><span className="strong">~1k</span> commits</span>
+           <span
+             className="home-page-tags"
+-            onMouseEnter={hoverAudio}><span style={{ color: 'white', fontWeight: 'semibold' }}>5</span> languages</span>
++            onMouseEnter={hoverAudio}><span className="strong">5</span> languages</span>
+           <span
+             className="home-page-tags"
+             onMouseEnter={hoverAudio}>
+-            <span className='live-dot'></span>
+-            <span style={{ color: 'white', fontWeight: 'semibold' }}>live</span>
++            <span className="live-dot"></span>
++            <span className="strong">live</span>
+           </span>
+         </div>
+-        <div className="home-page-resume-btn-container w-fit" style={{ padding: '0.5rem 0 0 0' }}>
++        <div className="home-page-resume-btn-container">
+           <a
+-            href="../src/resume/Tanmayananda_Sahoo_Resume.pdf"
++            href="/Tanmayananda_Sahoo_Resume.pdf"
+             download="Tanmayy_Resume.pdf"
+             onMouseEnter={hoverAudio}
+             className="resume-btn">
+@@ -69,6 +73,7 @@ const HomePageContent = () => {
+           </a>
+         </div>
+         <WorkSection />
++        <WriteupsSection />
+         <OffScreen />
+         <FooterSection />
+       </div>
+diff --git a/frontend/src/components/Navbar.jsx b/frontend/src/components/Navbar.jsx
+index 01f2d91..cbe663d 100644
+--- a/frontend/src/components/Navbar.jsx
++++ b/frontend/src/components/Navbar.jsx
+@@ -1,16 +1,41 @@
+-import React from 'react'
+-import { Volume2 , Moon } from "lucide-react";
++import { Link } from 'react-router-dom'
++import { Moon, Sun, Volume2, VolumeX } from 'lucide-react'
++import { useSettings } from '../hooks/useSettings.js'
++import { hoverAudio } from '../utils/SoundPlay.js'
+ 
++// Icons show the CURRENT state; the tooltip / aria-label describes the action.
+ const Navbar = () => {
++  const { theme, muted, toggleTheme, toggleMute } = useSettings()
++  const isDark = theme === 'dark'
++
+   return (
+-    <div className='navbar'>
+-        <div className="nav-left">
+-            <span className="nav-logo">EN</span>
+-        </div>
+-        <div className="nav-right">
+-            <span className="nav-btn"><Moon className="nav-icon" color={'#77777C'} size={20}/></span>
+-        </div>
+-    </div>
++    <header className="navbar">
++      <Link to="/" className="nav-logo" aria-label="Home" onMouseEnter={hoverAudio}>EN</Link>
++      <nav className="nav-right">
++        <Link to="/writeups" className="nav-text-link" onMouseEnter={hoverAudio}>writeups</Link>
++        <button
++          type="button"
++          className="nav-btn"
++          onClick={toggleMute}
++          onMouseEnter={hoverAudio}
++          aria-label={muted ? 'Unmute sound' : 'Mute sound'}
++          title={muted ? 'Unmute sound' : 'Mute sound'}
++          aria-pressed={muted}
++        >
++          {muted ? <VolumeX className="nav-icon" size={18} /> : <Volume2 className="nav-icon" size={18} />}
++        </button>
++        <button
++          type="button"
++          className="nav-btn"
++          onClick={toggleTheme}
++          onMouseEnter={hoverAudio}
++          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
++          title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
++        >
++          {isDark ? <Moon className="nav-icon" size={18} /> : <Sun className="nav-icon" size={18} />}
++        </button>
++      </nav>
++    </header>
+   )
+ }
+ 
+diff --git a/frontend/src/components/OffScreen.jsx b/frontend/src/components/OffScreen.jsx
+index 0c57d98..6be9731 100644
+--- a/frontend/src/components/OffScreen.jsx
++++ b/frontend/src/components/OffScreen.jsx
+@@ -1,4 +1,3 @@
+-import React from 'react'
+ import CardScatter from "./CardScatter.jsx";
+ 
+ const dates = [
+diff --git a/frontend/src/components/WorkSection.jsx b/frontend/src/components/WorkSection.jsx
+index 29b459f..457c718 100644
+--- a/frontend/src/components/WorkSection.jsx
++++ b/frontend/src/components/WorkSection.jsx
+@@ -1,6 +1,4 @@
+-import React from 'react'
+ import {clickAudio, hoverAudio} from '../utils/SoundPlay.js';
+-import {Link} from 'react-router-dom';
+ 
+ const WorkSection = () => {
+     const works = [
+@@ -35,9 +33,9 @@ const WorkSection = () => {
+             </div>
+             <div className="work-section-table">
+                 {
+-                    works.map((elem, idx) => {
++                    works.map((elem) => {
+                         return (
+-                            <div className="work-section-column">
++                            <div className="work-section-column" key={elem.href}>
+                                 <div className="year">
+                                     <p>{elem.year}</p>
+                                 </div>
+@@ -45,7 +43,7 @@ const WorkSection = () => {
+                                     {elem.title}
+                                 </div>
+                                 <div className="status" onMouseEnter={hoverAudio} onClick={clickAudio}>
+-                                    <Link to={`https://${elem.href}`} target='_blank' className='status-links'>{elem.status}</Link>
++                                    <a href={`https://${elem.href}`} target="_blank" rel="noopener noreferrer" className="status-links">{elem.status}</a>
+                                 </div>
+                             </div>
+                         )
+diff --git a/frontend/src/components/WriteupsSection.jsx b/frontend/src/components/WriteupsSection.jsx
+new file mode 100644
+index 0000000..419b4ee
+--- /dev/null
++++ b/frontend/src/components/WriteupsSection.jsx
+@@ -0,0 +1,34 @@
++import { Link } from 'react-router-dom'
++import { hoverAudio } from '../utils/SoundPlay.js'
++import { writeups } from '../data/writeups.js'
++
++const WriteupsSection = ({ limit = 5 }) => {
++  const items = writeups.slice(0, limit)
++  if (items.length === 0) return null
++  return (
++    <div className='work-section'>
++      <div className="work-section-top">
++        <div className="work-section-header"><p>Writeups</p></div>
++        <div className="work-section-sub-header">
++          <p className="work-section-subheader">rooms and challenges i've solved.</p>
++        </div>
++      </div>
++      <div className="work-section-table">
++        {items.map((w) => (
++          <div className="work-section-column" key={w.slug}>
++            <div className="year"><p>{w.year}</p></div>
++            <div className="project-name">
++              <Link to={`/writeups/${w.slug}`} onMouseEnter={hoverAudio} className="writeup-link">{w.title}</Link>
++            </div>
++            <div className="status"><span className="status-links">{w.platform}{w.difficulty ? ` · ${w.difficulty}` : ''}</span></div>
++          </div>
++        ))}
++      </div>
++      {writeups.length > limit && (
++        <Link to="/writeups" className="writeup-all" onMouseEnter={hoverAudio}>view all {writeups.length} writeups →</Link>
++      )}
++    </div>
++  )
++}
++
++export default WriteupsSection
+diff --git a/frontend/src/context/SettingsProvider.jsx b/frontend/src/context/SettingsProvider.jsx
+new file mode 100644
+index 0000000..c50ed31
+--- /dev/null
++++ b/frontend/src/context/SettingsProvider.jsx
+@@ -0,0 +1,39 @@
++import React from 'react'
++import { SettingsContext } from './settingsContext.js'
++import { clickAudio, isMuted, setMuted } from '../utils/SoundPlay.js'
++
++const THEME_KEY = 'theme'
++
++const SettingsProvider = ({ children }) => {
++  // index.html sets data-theme before first paint, so read it back from there
++  const [theme, setTheme] = React.useState(
++    () => document.documentElement.dataset.theme || 'dark'
++  )
++  const [muted, setMutedState] = React.useState(() => isMuted())
++
++  React.useEffect(() => {
++    document.documentElement.dataset.theme = theme
++    try {
++      localStorage.setItem(THEME_KEY, theme)
++    } catch {
++      // ignore
++    }
++  }, [theme])
++
++  const toggleTheme = () => setTheme((t) => (t === 'dark' ? 'light' : 'dark'))
++
++  const toggleMute = () => {
++    const next = !muted
++    setMuted(next)
++    setMutedState(next)
++    if (!next) clickAudio() // tiny confirmation sound when sound comes back on
++  }
++
++  return (
++    <SettingsContext.Provider value={{ theme, muted, toggleTheme, toggleMute }}>
++      {children}
++    </SettingsContext.Provider>
++  )
++}
++
++export default SettingsProvider
+diff --git a/frontend/src/context/settingsContext.js b/frontend/src/context/settingsContext.js
+new file mode 100644
+index 0000000..48d2de8
+--- /dev/null
++++ b/frontend/src/context/settingsContext.js
+@@ -0,0 +1,3 @@
++import { createContext } from 'react';
++
++export const SettingsContext = createContext(null);
+diff --git a/frontend/src/data/writeups.js b/frontend/src/data/writeups.js
+new file mode 100644
+index 0000000..288f804
+--- /dev/null
++++ b/frontend/src/data/writeups.js
+@@ -0,0 +1,41 @@
++// Loads every markdown file in src/writeups/ at build time.
++// Each file starts with a small frontmatter block (title, date, platform, ...).
++const modules = import.meta.glob('../writeups/*.md', {
++  query: '?raw',
++  import: 'default',
++  eager: true,
++});
++
++function parse(path, raw) {
++  const match = raw.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?([\s\S]*)$/);
++  const meta = {};
++  let body = raw;
++  if (match) {
++    body = match[2];
++    match[1].split(/\r?\n/).forEach((line) => {
++      const i = line.indexOf(':');
++      if (i === -1) return;
++      meta[line.slice(0, i).trim()] = line.slice(i + 1).trim();
++    });
++  }
++  const slug = path.split('/').pop().replace(/\.md$/, '');
++  return {
++    slug,
++    title: meta.title || slug,
++    date: meta.date || '',
++    year: (meta.date || '').slice(0, 4),
++    platform: meta.platform || '',
++    difficulty: meta.difficulty || '',
++    tags: (meta.tags || '').split(',').map((t) => t.trim()).filter(Boolean),
++    summary: meta.summary || '',
++    draft: meta.draft === 'true',
++    body,
++  };
++}
++
++export const writeups = Object.entries(modules)
++  .map(([path, raw]) => parse(path, raw))
++  .filter((w) => !w.draft)
++  .sort((a, b) => b.date.localeCompare(a.date));
++
++export const getWriteup = (slug) => writeups.find((w) => w.slug === slug);
+diff --git a/frontend/src/hooks/useSettings.js b/frontend/src/hooks/useSettings.js
+new file mode 100644
+index 0000000..b289a78
+--- /dev/null
++++ b/frontend/src/hooks/useSettings.js
+@@ -0,0 +1,8 @@
++import { useContext } from 'react';
++import { SettingsContext } from '../context/settingsContext.js';
++
++export function useSettings() {
++  const ctx = useContext(SettingsContext);
++  if (!ctx) throw new Error('useSettings must be used inside <SettingsProvider>');
++  return ctx;
++}
+diff --git a/frontend/src/index.css b/frontend/src/index.css
+index 12509bd..0a4ff67 100644
+--- a/frontend/src/index.css
++++ b/frontend/src/index.css
+@@ -1,255 +1,237 @@
+ @import "tailwindcss";
+ 
+-* {
+-  margin: 0;
+-  padding: 0;
+-  box-sizing: border-box;
+-  color: white;
++/* ---------- Theme tokens ---------- */
++:root,
++:root[data-theme="dark"] {
++  --bg: #0E0E12;
++  --surface: #161619;
++  --border: #2A2A2E;
++  --text: #F2F2F4;
++  --text-soft: #BBBBC2;
++  --muted: #77777C;
++  --accent: #86A1F8;
++  --accent-soft: #1B1D2A;
++  color-scheme: dark;
++}
++
++:root[data-theme="light"] {
++  --bg: #FAFAF9;
++  --surface: #F0F0EE;
++  --border: #E0E0DC;
++  --text: #18181B;
++  --text-soft: #3F3F46;
++  --muted: #6B6B72;
++  --accent: #3B5BDB;
++  --accent-soft: #E7ECFD;
++  color-scheme: light;
++}
++
++html { scroll-behavior: smooth; }
++
++body {
++  background-color: var(--bg);
++  color: var(--text);
++  font-family: "SF Pro Display", -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, system-ui, sans-serif;
++  -webkit-font-smoothing: antialiased;
++  transition: background-color 0.25s ease, color 0.25s ease;
++}
++
++a { color: inherit; text-decoration: none; }
++
++:focus-visible {
++  outline: 2px solid var(--accent);
++  outline-offset: 2px;
++  border-radius: 0.3rem;
+ }
+ 
++.strong { color: var(--text); font-weight: 600; }
++
++/* ---------- Layout ---------- */
+ .home-page {
+   min-height: 100vh;
+   width: 100%;
+   display: flex;
+   justify-content: center;
+-  background-color: #0E0E12;
++  background-color: var(--bg);
+ }
+ 
+ .page-content {
+-  width: 40%;
++  width: 100%;
++  max-width: 38rem;
++  padding: 0 1.25rem;
+ }
+ 
++/* ---------- Navbar ---------- */
+ .navbar {
++  position: sticky;
++  top: 0;
++  z-index: 50;
+   width: 100%;
+-  height: fit-content;
+-  padding: 0.75rem 2rem;
++  padding: 0.75rem 1.5rem;
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+-  background-color: #0E0E12;
+   font-family: monospace;
++  background-color: color-mix(in srgb, var(--bg) 85%, transparent);
++  backdrop-filter: blur(8px);
+ }
+ 
++.nav-right { display: flex; align-items: center; gap: 0.6rem; }
++
++.nav-logo,
+ .nav-btn {
+-  padding: 0.5rem;
+-  border-radius: 50%;
+   display: flex;
+   align-items: center;
+   justify-content: center;
+   cursor: pointer;
+-  background-color: #161619;
+-  border: 1px solid #2A2A2E;
++  background-color: var(--surface);
++  border: 1px solid var(--border);
++  color: var(--muted);
++  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+ }
+ 
+-.nav-left,
+-.nav-right{
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-}
++.nav-logo { padding: 0.7rem 1rem; border-radius: 999px; font-size: smaller; }
++.nav-btn { width: 2.4rem; height: 2.4rem; border-radius: 50%; }
++.nav-icon { color: currentColor; }
+ 
+-.nav-right {
+-  gap: 0.75rem;
+-}
++.nav-logo:hover,
++.nav-btn:hover { color: var(--text); border-color: var(--muted); }
+ 
+-.nav-logo {
+-  padding: 0.7rem 1rem;
+-  border-radius: 999px;
+-  display: flex;
+-  align-items: center;
+-  justify-content: center;
+-  cursor: pointer;
+-  background-color: #161619;
+-  border: 1px solid #2A2A2E;
++.nav-text-link {
+   font-size: smaller;
+-  color: #77777C;
++  color: var(--muted);
++  padding: 0 0.4rem;
++  transition: color 0.2s ease;
+ }
++.nav-text-link:hover { color: var(--accent); }
+ 
+-.home-page-sub-header, .work-section-sub-header{
+-  display:flex;
++/* ---------- Hero ---------- */
++.home-page-header { font-weight: 300; }
++
++.home-page-sub-header,
++.work-section-sub-header {
++  display: flex;
+   align-items: center;
+   gap: 0.5rem;
+ }
+ 
++.home-page-subheader,
++.work-section-subheader {
++  font-size: small;
++  font-weight: 300;
++  color: var(--muted);
++}
++
+ .nav-subheader-btn {
+-  padding: 0.2rem 0.5rem;
++  padding: 0.2rem 0.55rem;
+   border-radius: 10rem;
+   font-size: smaller;
+-  background-color: #161619;
+-  border: 1px solid #2A2A2E;
++  color: var(--muted);
++  background-color: var(--surface);
++  border: 1px solid var(--border);
+   letter-spacing: -0.02rem;
+   display: flex;
+   align-items: center;
+-  gap: 0.25rem;
+-}
+-
+-.nav-subheader-btn:nth-child(2) {
+-  color: #77777C;
+-}
+-.page-content {
+-  font-family: "SF Pro Display";
+-}
+-
+-.home-page-header {
+-  font-weight: 300;
++  gap: 0.35rem;
+ }
++.nav-subheader-btn span { color: inherit; }
+ 
+-.home-page-subheader, .work-section-subheader{
+-  font-size: small;
+-  font-weight: 300;
+-  color: #77777C;
+-}
+-
+-.home-page-desc {
+-  padding: 1rem 0;
+-}
++.home-page-desc { padding: 1.2rem 0; }
+ 
+-.home-page-desc p{
+-  margin-bottom: 0.8rem;
+-  font-size: smaller;
++.home-page-desc p {
++  margin-bottom: 0.9rem;
++  font-size: 0.9rem;
++  line-height: 1.65;
++  color: var(--text-soft);
+ }
+ 
+-.home-page-desc span {
+-  background-color: transparent;
+-  border-bottom: 1px solid #2A2A2E;
+-  /* font-family: monospace; */
+-  padding: 0.05rem;
+-  /* border-radius: 0.3rem; */
++.home-page-desc a {
++  color: var(--text);
++  border-bottom: 1px solid var(--border);
++  transition: color 0.2s ease, border-color 0.2s ease;
+ }
++.home-page-desc a:hover { color: var(--accent); border-color: var(--accent); }
+ 
+-.home-page-tags-container {
+-  display: flex;
+-  gap: 0.5rem;
+-  flex-wrap: wrap;
+-}
+-
+-.home-page-tags {
+-  background-color: #161619;
+-  border: 1px solid #2A2A2E;
+-  padding: 0.2rem 0.3rem;
+-  font-size: smaller;
+-  border-radius: 0.3rem;
+-  color: #77777C;
+-  letter-spacing: -0.02rem;
+-  display: flex;
+-  align-items: center;
+-  gap: 0.3rem;
+-}
++.home-page-tags-container { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+ 
++.home-page-tags,
+ .resume-btn {
+-  background-color: #161619;
+-  border: 1px solid #2A2A2E;
+-  padding: 0.2rem 0.3rem;
++  background-color: var(--surface);
++  border: 1px solid var(--border);
++  padding: 0.2rem 0.45rem;
+   font-size: smaller;
+   border-radius: 0.3rem;
+-  color: #77777C;
++  color: var(--muted);
+   letter-spacing: -0.02rem;
+   display: flex;
+   align-items: center;
+   gap: 0.3rem;
+ }
+ 
+-.footer-section {
+-  padding-top: 3rem;
+-  padding-bottom: 3rem;
+-}
+-
+-.time {
+-  letter-spacing: -0.02rem;
+-  font-size: smaller;
+-  font-weight: 300;
+-}
+-
+-.footer-text {
+-  font-size: smaller;
+-  font-weight: 300;
+-}
+-
+-.social-medias {
+-  display: flex;
+-  gap: 0.5rem;
+-  padding: 0.5rem 0;
+-}
++.resume-btn { transition: color 0.2s ease, border-color 0.2s ease; }
++.resume-btn:hover { color: var(--text); border-color: var(--muted); }
++.home-page-resume-btn-container { width: fit-content; padding-top: 0.5rem; }
+ 
+-.social-media-icons {
+-  padding: 0.26rem 0.3rem 0.04rem 0.3rem;
+-  border-radius: 10%;
+-  cursor: pointer;
+-  transition: all 0.2s ease-in-out;
+-}
+-
+-.social-media-icons:hover {
+-  background-color: #1B1D2A;
+-}
+-
+-.social-media-icons:hover svg {
+-  stroke: #86A1F8;
+-}
++/* ---------- Works / table ---------- */
++.work-section,
++.off-screen { padding-top: 3rem; }
+ 
+-.work-section , .off-screen{
+-  padding-top: 3rem;
+-}
+-
+-.work-section-header p, .off-screen-header{
+-  /* font-size: medium; */
+-  color:#77777C;
++.work-section-header p,
++.off-screen-header {
++  color: var(--muted);
+   letter-spacing: -0.02rem;
+ }
+ 
+-.work-section-subheader {
+-  font-size: small;
+-  color: #77777c;
+-}
+-
+-.work-section-top {
+-  padding-bottom: 1.2rem;
+-}
++.work-section-top { padding-bottom: 1.2rem; }
+ 
+ .work-section-column {
+-  display: flex;
+-  /* gap: 2rem; */
+-  justify-content: space-between;
+-  padding: 0.7rem 0;
+-  border-top: 1px solid #2A2A2E;
++  display: grid;
++  grid-template-columns: 4rem 1fr auto;
++  align-items: baseline;
++  gap: 1rem;
++  padding: 0.75rem 0;
++  border-top: 1px solid var(--border);
+   font-size: small;
+ }
+ 
+-.year, .status, .project-name {
+-  flex:1;
+-}
++.year { color: var(--muted); }
++.project-name { text-align: left; }
++.status { text-align: right; overflow-wrap: anywhere; }
++.status-links { color: var(--muted); transition: color 0.2s ease; }
++a.status-links:hover { color: var(--accent); }
+ 
+-.status {
+-  text-align: right;
+-  cursor: pointer;
+-  overflow-wrap: anywhere;
++@media (max-width: 520px) {
++  .work-section-column { grid-template-columns: 3rem 1fr; }
++  .work-section-column .status { grid-column: 2; text-align: left; }
+ }
+ 
+-.status-links{
+-  text-decoration: none;
+-  color: #77777C;
+-}
++.off-screen-img-section { display: flex; }
+ 
+-.project-name {
+-  text-align: center;
+-}
++/* ---------- Footer ---------- */
++.footer-section { padding: 3rem 0; }
++.time { letter-spacing: -0.02rem; font-size: smaller; font-weight: 300; }
++.footer-text { font-size: smaller; font-weight: 300; color: var(--text-soft); }
++.footer-text span { color: var(--text); }
++.social-medias { display: flex; gap: 0.5rem; padding: 0.5rem 0; }
+ 
+-.year{
+-  color: #77777C;
+-}
+-
+-.off-screen-img-section {
++.social-media-icons {
+   display: flex;
++  padding: 0.35rem;
++  border-radius: 0.4rem;
++  color: var(--muted);
++  transition: background-color 0.2s ease, color 0.2s ease;
+ }
++.social-media-icons svg { stroke: currentColor; }
++.social-media-icons:hover { background-color: var(--accent-soft); color: var(--accent); }
+ 
++/* ---------- Live dot ---------- */
+ .live-dot {
+   position: relative;
+   width: 6px;
+   height: 6px;
+   border-radius: 50%;
+   background: #22c55e;
+-  box-shadow:
+-    0 0 8px rgba(34, 197, 94, 0.6),
+-    0 0 18px rgba(34, 197, 94, 0.3);
++  box-shadow: 0 0 8px rgba(34, 197, 94, 0.6), 0 0 18px rgba(34, 197, 94, 0.3);
+ }
+ 
+ .live-dot::before {
+@@ -262,18 +244,51 @@
+ }
+ 
+ @keyframes pulse {
+-  0% {
+-    transform: scale(1);
+-    opacity: 0.7;
+-  }
+-
+-  70% {
+-    transform: scale(2.8);
+-    opacity: 0;
+-  }
+-
+-  100% {
+-    transform: scale(2.8);
+-    opacity: 0;
+-  }
+-}
+\ No newline at end of file
++  0% { transform: scale(1); opacity: 0.7; }
++  70%, 100% { transform: scale(2.8); opacity: 0; }
++}
++
++@media (prefers-reduced-motion: reduce) {
++  html { scroll-behavior: auto; }
++  .live-dot::before { animation: none; }
++}
++
++/* ---------- Writeups ---------- */
++.writeup-link { color: var(--text); transition: color 0.2s ease; }
++.writeup-link:hover { color: var(--accent); }
++.writeup-all {
++  display: inline-block;
++  margin-top: 0.8rem;
++  font-size: small;
++  color: var(--muted);
++  transition: color 0.2s ease;
++}
++.writeup-all:hover { color: var(--accent); }
++
++.writeup-filter { cursor: pointer; }
++.writeup-filter.active { color: var(--text); border-color: var(--accent); }
++
++.writeup-row { display: block; padding: 0.9rem 0; border-top: 1px solid var(--border); }
++.writeup-row:hover .writeup-row-title { color: var(--accent); }
++.writeup-row-top { display: flex; justify-content: space-between; gap: 1rem; font-size: small; }
++.writeup-row-title { transition: color 0.2s ease; }
++.writeup-row-summary { font-size: smaller; color: var(--muted); padding: 0.3rem 0 0.5rem; }
++.writeup-row-meta { display: flex; gap: 0.4rem; flex-wrap: wrap; }
++
++.writeup-body { font-size: 0.9rem; line-height: 1.7; padding-bottom: 1rem; color: var(--text-soft); }
++.writeup-body h1, .writeup-body h2, .writeup-body h3 { font-weight: 400; color: var(--text); margin: 1.6rem 0 0.6rem; }
++.writeup-body h2 { font-size: 1.1rem; border-bottom: 1px solid var(--border); padding-bottom: 0.3rem; }
++.writeup-body h3 { font-size: 0.98rem; }
++.writeup-body p { margin-bottom: 0.8rem; }
++.writeup-body ul { list-style: disc; margin: 0 0 0.8rem 1.2rem; }
++.writeup-body ol { list-style: decimal; margin: 0 0 0.8rem 1.2rem; }
++.writeup-body li { margin-bottom: 0.25rem; }
++.writeup-body a { color: var(--accent); border-bottom: 1px solid var(--border); }
++.writeup-body img { max-width: 100%; border: 1px solid var(--border); border-radius: 0.3rem; margin: 0.5rem 0; }
++.writeup-body blockquote { border-left: 2px solid var(--border); padding-left: 0.8rem; color: var(--muted); margin-bottom: 0.8rem; }
++.writeup-body code { font-family: ui-monospace, monospace; font-size: 0.85em; color: var(--text); background: var(--surface); border: 1px solid var(--border); padding: 0.05rem 0.25rem; border-radius: 0.25rem; }
++.writeup-body pre { background: var(--surface); border: 1px solid var(--border); border-radius: 0.3rem; padding: 0.8rem; overflow-x: auto; margin-bottom: 1rem; }
++.writeup-body pre code { background: none; border: none; padding: 0; }
++.writeup-body table { border-collapse: collapse; margin-bottom: 1rem; display: block; overflow-x: auto; }
++.writeup-body th, .writeup-body td { border: 1px solid var(--border); padding: 0.3rem 0.6rem; text-align: left; }
++.writeup-body strong { color: var(--text); }
+diff --git a/frontend/src/main.jsx b/frontend/src/main.jsx
+index d27dfc2..b4b58a9 100644
+--- a/frontend/src/main.jsx
++++ b/frontend/src/main.jsx
+@@ -1,14 +1,22 @@
+ import { StrictMode } from 'react'
+ import { createRoot } from 'react-dom/client'
+ import './index.css'
+-import App from './App.jsx'
+-import {BrowserRouter, Route, Routes} from "react-router-dom";
+-import HomePage from "./pages/HomePage.jsx";
++import { BrowserRouter, Route, Routes } from 'react-router-dom'
++import SettingsProvider from './context/SettingsProvider.jsx'
++import HomePage from './pages/HomePage.jsx'
++import WriteupsPage from './pages/WriteupsPage.jsx'
++import WriteupPage from './pages/WriteupPage.jsx'
+ 
+ createRoot(document.getElementById('root')).render(
+-  <BrowserRouter>
+-    <Routes>
+-      <Route path="/" element={<HomePage />} />
+-    </Routes>
+-  </BrowserRouter>
++  <StrictMode>
++    <SettingsProvider>
++      <BrowserRouter>
++        <Routes>
++          <Route path="/" element={<HomePage />} />
++          <Route path="/writeups" element={<WriteupsPage />} />
++          <Route path="/writeups/:slug" element={<WriteupPage />} />
++        </Routes>
++      </BrowserRouter>
++    </SettingsProvider>
++  </StrictMode>
+ )
+diff --git a/frontend/src/pages/HomePage.jsx b/frontend/src/pages/HomePage.jsx
+index 3540334..9da92f3 100644
+--- a/frontend/src/pages/HomePage.jsx
++++ b/frontend/src/pages/HomePage.jsx
+@@ -1,4 +1,3 @@
+-import React from 'react'
+ import HomePageContent from '../components/HomePageContent.jsx'
+ import Navbar from '../components/Navbar.jsx'
+ 
+diff --git a/frontend/src/pages/WriteupPage.jsx b/frontend/src/pages/WriteupPage.jsx
+new file mode 100644
+index 0000000..c91ad62
+--- /dev/null
++++ b/frontend/src/pages/WriteupPage.jsx
+@@ -0,0 +1,44 @@
++import React from 'react'
++import { Link, useParams } from 'react-router-dom'
++import ReactMarkdown from 'react-markdown'
++import remarkGfm from 'remark-gfm'
++import Navbar from '../components/Navbar.jsx'
++import FooterSection from '../components/FooterSection.jsx'
++import { getWriteup } from '../data/writeups.js'
++
++const WriteupPage = () => {
++  const { slug } = useParams()
++  const w = getWriteup(slug)
++  React.useEffect(() => {
++    if (w) document.title = `${w.title} | Tanmayy`
++    return () => { document.title = 'Tanmayy' }
++  }, [w])
++  return (
++    <>
++      <Navbar />
++      <div className="home-page">
++        <div className="page-content">
++          <Link to="/writeups" className="writeup-all">← all writeups</Link>
++          {!w ? (
++            <p className="work-section-subheader" style={{ paddingTop: '2rem' }}>writeup not found.</p>
++          ) : (
++            <article>
++              <h4 className="home-page-header" style={{ paddingTop: '1rem' }}>{w.title}</h4>
++              <div className="home-page-tags-container" style={{ padding: '0.5rem 0 1rem' }}>
++                {[w.date, w.platform, w.difficulty, ...w.tags].filter(Boolean).map((t) => (
++                  <span className="home-page-tags" key={t}>{t}</span>
++                ))}
++              </div>
++              <div className="writeup-body">
++                <ReactMarkdown remarkPlugins={[remarkGfm]}>{w.body}</ReactMarkdown>
++              </div>
++            </article>
++          )}
++          <FooterSection />
++        </div>
++      </div>
++    </>
++  )
++}
++
++export default WriteupPage
+diff --git a/frontend/src/pages/WriteupsPage.jsx b/frontend/src/pages/WriteupsPage.jsx
+new file mode 100644
+index 0000000..4c649d5
+--- /dev/null
++++ b/frontend/src/pages/WriteupsPage.jsx
+@@ -0,0 +1,49 @@
++import React from 'react'
++import { Link } from 'react-router-dom'
++import Navbar from '../components/Navbar.jsx'
++import FooterSection from '../components/FooterSection.jsx'
++import { hoverAudio } from '../utils/SoundPlay.js'
++import { writeups } from '../data/writeups.js'
++
++const WriteupsPage = () => {
++  const platforms = ['All', ...new Set(writeups.map((w) => w.platform).filter(Boolean))]
++  const [platform, setPlatform] = React.useState('All')
++  const shown = platform === 'All' ? writeups : writeups.filter((w) => w.platform === platform)
++  return (
++    <>
++      <Navbar />
++      <div className="home-page">
++        <div className="page-content">
++          <h4 className="home-page-header">Writeups</h4>
++          <p className="home-page-subheader">rooms and challenges i've solved, with what i learned.</p>
++          <div className="home-page-tags-container" style={{ padding: '1rem 0' }}>
++            {platforms.map((p) => (
++              <button key={p} type="button" onMouseEnter={hoverAudio} onClick={() => setPlatform(p)}
++                className={`home-page-tags writeup-filter ${platform === p ? 'active' : ''}`}>{p}</button>
++            ))}
++          </div>
++          <div className="work-section-table">
++            {shown.map((w) => (
++              <Link to={`/writeups/${w.slug}`} key={w.slug} className="writeup-row" onMouseEnter={hoverAudio}>
++                <div className="writeup-row-top">
++                  <span className="writeup-row-title">{w.title}</span>
++                  <span className="year">{w.date}</span>
++                </div>
++                {w.summary && <p className="writeup-row-summary">{w.summary}</p>}
++                <div className="writeup-row-meta">
++                  {[w.platform, w.difficulty, ...w.tags].filter(Boolean).map((t) => (
++                    <span className="home-page-tags" key={t}>{t}</span>
++                  ))}
++                </div>
++              </Link>
++            ))}
++            {shown.length === 0 && <p className="work-section-subheader" style={{ padding: '1rem 0' }}>nothing here yet.</p>}
++          </div>
++          <FooterSection />
++        </div>
++      </div>
++    </>
++  )
++}
++
++export default WriteupsPage
+diff --git a/frontend/src/utils/SoundPlay.js b/frontend/src/utils/SoundPlay.js
+index 85b36be..68a79b1 100644
+--- a/frontend/src/utils/SoundPlay.js
++++ b/frontend/src/utils/SoundPlay.js
+@@ -1,19 +1,41 @@
+-const audio = new Audio("/audios/uiclickeffect.mp3");
+-const audio2 = new Audio("/audios/mouseclick.mp3");
++const STORAGE_KEY = 'sound-muted';
+ 
+-function hoverAudio() {
+-  console.log(audio);
+-  audio.currentTime = 0;
+-  audio.play().catch((err) => {
+-    console.error(err);
+-  });
++let muted = false;
++try {
++  muted = localStorage.getItem(STORAGE_KEY) === 'true';
++} catch {
++  // storage unavailable (private mode etc.) - default to sound on
+ }
+ 
+-function clickAudio() {
+-  audio2.currentTime = 0;
+-  audio2.play().catch((err) => {
+-    console.log(err);
+-  })  
++const hoverSound = new Audio('/audios/uiclickeffect.mp3');
++const clickSound = new Audio('/audios/mouseclick.mp3');
++hoverSound.preload = 'auto';
++clickSound.preload = 'auto';
++
++function play(sound) {
++  if (muted) return;
++  sound.currentTime = 0;
++  sound.play().catch(() => {
++    // browsers block audio until the first user interaction - safe to ignore
++  });
+ }
+ 
+-export {hoverAudio, clickAudio}
+\ No newline at end of file
++export const hoverAudio = () => play(hoverSound);
++export const clickAudio = () => play(clickSound);
++export const isMuted = () => muted;
++
++export function setMuted(value) {
++  muted = value;
++  try {
++    localStorage.setItem(STORAGE_KEY, String(value));
++  } catch {
++    // ignore
++  }
++  if (value) {
++    // cut off anything that is mid-play
++    [hoverSound, clickSound].forEach((s) => {
++      s.pause();
++      s.currentTime = 0;
++    });
++  }
++}
+diff --git a/frontend/src/writeups/_template.md b/frontend/src/writeups/_template.md
+new file mode 100644
+index 0000000..62fe821
+--- /dev/null
++++ b/frontend/src/writeups/_template.md
+@@ -0,0 +1,31 @@
++---
++title: Room or challenge name
++date: 2026-12-13
++platform: TryHackMe
++difficulty: Easy
++tags: web, sqli, linux
++summary: One sentence on what this covers and what you learned.
++draft: true
++---
++
++## Overview
++What the room/challenge is and what skill it tests.
++
++## Recon
++```bash
++nmap -sC -sV -oN scan.txt <TARGET_IP>
++```
++What you found and why it mattered.
++
++## Exploitation
++Step by step: what you tried, what failed, what worked.
++
++## Privilege escalation
++(if applicable)
++
++## Remediation
++How the vulnerability should be fixed. This is the part that stands out to AppSec reviewers.
++
++## Takeaways
++- What you learned
++- What you would check first next time
+diff --git a/frontend/src/writeups/sample-room.md b/frontend/src/writeups/sample-room.md
+new file mode 100644
+index 0000000..36edef4
+--- /dev/null
++++ b/frontend/src/writeups/sample-room.md
+@@ -0,0 +1,19 @@
++---
++title: Sample Room (replace me)
++date: 2026-12-13
++platform: TryHackMe
++difficulty: Easy
++tags: web, enumeration
++summary: Placeholder entry to confirm the writeups section renders. Delete this file once you add a real one.
++---
++
++## Overview
++This is a sample entry.
++
++```bash
++nmap -sC -sV <TARGET_IP>
++```
++
++| Port | Service |
++|------|---------|
++| 80   | http    |
+diff --git a/frontend/vercel.json b/frontend/vercel.json
+new file mode 100644
+index 0000000..0907539
+--- /dev/null
++++ b/frontend/vercel.json
+@@ -0,0 +1 @@
++{ "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }] }
