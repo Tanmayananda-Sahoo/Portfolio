@@ -1,7 +1,8 @@
 .card-scatter {
-  --card-w: clamp(72px, 10vw, 150px);
+  /* sized from the section's own width (cqw), so the deck fits any screen */
+  --card-w: clamp(60px, 22cqw, 150px);
   --card-h: calc(var(--card-w) * 4 / 3 * 0.9);
-  --overlap: clamp(-30px, -8vw, -46px);
+  --overlap: calc(var(--card-w) * -0.3);
   --card-bg: #18150f;
   --card-edge: #302a1e;
   --gold: #c9a35d;
@@ -98,13 +99,4 @@
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
-}
-
-/* On very narrow screens, five cards + full overlap can start to feel
-   cramped even with clamp() — ease the overlap back a bit further. */
-@media (max-width: 420px) {
-  .card-scatter {
-    --card-w: clamp(58px, 17vw, 90px);
-    --overlap: clamp(-22px, -9vw, -30px);
-  }
 }

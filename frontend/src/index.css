@@ -108,7 +108,7 @@ html.lang-switching .nav-text-link {
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 50;
+  z-index: 200; /* above the draggable profile photo (z-index 100) */
   width: 100%;
   padding: 0.75rem 1.5rem;
   display: flex;
@@ -269,7 +269,7 @@ a.card:hover {
   box-shadow: var(--card-shadow);
 }
 .card-head { display: flex; align-items: center; gap: 0.6rem; }
-.card-title { font-size: 1rem; font-weight: 500; color: var(--text); }
+.card-title { font-size: 1rem; font-weight: 500; color: var(--text); min-width: 0; }
 .card-tag {
   font-family: ui-monospace, monospace;
   font-size: 0.7rem;
@@ -278,6 +278,8 @@ a.card:hover {
   border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
   padding: 0.1rem 0.45rem;
   border-radius: 0.35rem;
+  white-space: nowrap;
+  flex: none;
 }
 .card-arrow { margin-left: auto; flex: none; color: var(--muted); transition: transform 0.2s ease, color 0.2s ease; }
 a.card:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
@@ -310,7 +312,7 @@ a.card:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px)
 }
 .card-empty { border-style: dashed; text-align: center; font-size: 0.85rem; color: var(--muted); padding: 1.6rem 1rem; }
 
-.off-screen-img-section { display: flex; }
+.off-screen-img-section { display: flex; justify-content: center; container-type: inline-size; }
 
 /* ---------- Footer ---------- */
 .footer-section { padding: 3rem 0; }
