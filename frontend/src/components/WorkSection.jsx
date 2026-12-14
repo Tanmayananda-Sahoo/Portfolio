@@ -1,22 +1,24 @@
 import {clickAudio, hoverAudio} from '../utils/SoundPlay.js';
+import { useSettings } from '../hooks/useSettings.js';
 
 const WorkSection = () => {
+    const { t } = useSettings();
     const works = [
         {
             "year": 2026,
-            "title": "Portfolio (Current one)",
+            "titleKey": "works.portfolio",
             "status": "tanmayy-beta.vercel.app",
             "href":"tanmayy-beta.vercel.app"
         },
         {
             "year": 2026,
-            "title": "DateFlyx (Website for a cafe)",
+            "titleKey": "works.dateflyx",
             "status": "dateflyx.vercel.app",
             "href":"dateflyx.vercel.app"
         },
         {
             "year": 2024,
-            "title": "Network vulnerability scanner",
+            "titleKey": "works.scanner",
             "status": "NetVulnSc",
             "href":"github.com/Tanmayananda-Sahoo/NetVulnSc"
         }
@@ -25,10 +27,10 @@ const WorkSection = () => {
         <div className='work-section'>
             <div className="work-section-top">
                 <div className="work-section-header">
-                    <p>Works</p>
+                    <p>{t('works.title')}</p>
                 </div>
                 <div className="work-section-sub-header">
-                    <p className="work-section-subheader">some projects to showcase.</p>
+                    <p className="work-section-subheader">{t('works.sub')}</p>
                 </div>
             </div>
             <div className="work-section-table">
@@ -40,7 +42,7 @@ const WorkSection = () => {
                                     <p>{elem.year}</p>
                                 </div>
                                 <div className="project-name">
-                                    {elem.title}
+                                    {t(elem.titleKey)}
                                 </div>
                                 <div className="status" onMouseEnter={hoverAudio} onClick={clickAudio}>
                                     <a href={`https://${elem.href}`} target="_blank" rel="noopener noreferrer" className="status-links">{elem.status}</a>

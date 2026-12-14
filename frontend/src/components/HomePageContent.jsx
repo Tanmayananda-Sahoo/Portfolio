@@ -12,7 +12,7 @@ import { FileText } from 'lucide-react';
 import { useSettings } from '../hooks/useSettings.js';
 
 const HomePageContent = () => {
-  const { theme } = useSettings();
+  const { theme, t } = useSettings();
   const [japanese, setJapanese] = React.useState(true);
 
   React.useEffect(() => {
@@ -26,40 +26,40 @@ const HomePageContent = () => {
         <DraggableAvatar />
         <h4 className='home-page-header relative z-10'>
           <SlotText
-            text={japanese ? "タンマイ" : "Tanmayy"}
+            text={japanese ? t('hero.altName') : "Tanmayy"}
             options={{ direction: japanese ? "up" : "down", color: theme === "dark" ? "white" : "#3B5BDB" }}
           />
         </h4>
         <div className="home-page-sub-header">
-          <p className="home-page-subheader">Updated On 13 Jul 2026</p>
+          <p className="home-page-subheader">{t('hero.updated')}</p>
           <div className="nav-subheader-btn">
             <span className="live-dot"></span>
-            <span>currently learning</span>
+            <span>{t('hero.learning')}</span>
           </div>
         </div>
         <div className="home-page-desc">
-          <p>I'm a cybersecurity enthusiast focused on understanding how systems break — and how to secure them before they do. Most of my work revolves around application security, network security, and Linux systems, where I focus on finding real vulnerabilities and building tools that help detect and fix them. I believe the best way to learn security is hands-on: attacking deliberately vulnerable systems, auditing real configurations, and building my own tooling from scratch. You can check my projects on <span><Link to="https://github.com/Tanmayananda-Sahoo" style={{ "textDecoration": "none" }} target="_blank" >Github</Link></span></p>
-          <p>I've spent time going deep into the OWASP API Security Top 10 — JWT attacks, BOLA/IDOR, BFLA, mass assignment, injection flaws, business logic abuse, GraphQL abuse, and SSRF — practicing exploitation and mitigation against a vulnerable API I built myself. I've also worked through PortSwigger's Web Security Academy and rooms on TryHackMe and Hack The Box, alongside coursework in web security fundamentals.</p>
-          <p>I've built projects ranging from an explainable AI system that helps SOC analysts triage intrusion alerts, to a Linux security audit scanner for catching misconfigurations, to a Python-based network vulnerability scanner for host and service discovery. I'm always exploring tools like Burp Suite, Wireshark, and Nmap, and I care about understanding not just how attacks work, but how to reason about risk and communicate findings clearly.</p>
-          <p>Currently, I'm looking for internships and opportunities in Cybersecurity — application security, SOC/analyst work, or offensive security — where I can contribute, learn from experienced practitioners, and keep building meaningful, hands-on projects. If you're working on something interesting — or just want to talk security — feel free to reach out on <span><Link to="https://linkedin.com/in/tanmayananda-sahoo" target="_blank" style={{ 'textDecoration': 'none' }}>LinkedIn</Link></span>.</p>
+          <p>{t('about.p1')} <span><Link to="https://github.com/Tanmayananda-Sahoo" style={{ "textDecoration": "none" }} target="_blank" >Github</Link></span></p>
+          <p>{t('about.p2')}</p>
+          <p>{t('about.p3')}</p>
+          <p>{t('about.p4')} <span><Link to="https://linkedin.com/in/tanmayananda-sahoo" target="_blank" style={{ 'textDecoration': 'none' }}>LinkedIn</Link></span>{t('about.p4End')}</p>
         </div>
 
         <div className="home-page-tags-container">
           <div
             className="home-page-tags"
             onMouseEnter={hoverAudio}
-          ><span className="strong">22</span> repos</div>
+          ><span className="strong">22</span> {t('stats.repos')}</div>
           <span
             className="home-page-tags"
-            onMouseEnter={hoverAudio}><span className="strong">~1k</span> commits</span>
+            onMouseEnter={hoverAudio}><span className="strong">~1k</span> {t('stats.commits')}</span>
           <span
             className="home-page-tags"
-            onMouseEnter={hoverAudio}><span className="strong">5</span> languages</span>
+            onMouseEnter={hoverAudio}><span className="strong">5</span> {t('stats.languages')}</span>
           <span
             className="home-page-tags"
             onMouseEnter={hoverAudio}>
             <span className="live-dot"></span>
-            <span className="strong">live</span>
+            <span className="strong">{t('stats.live')}</span>
           </span>
         </div>
         <div className="home-page-resume-btn-container">
@@ -69,7 +69,7 @@ const HomePageContent = () => {
             onMouseEnter={hoverAudio}
             className="resume-btn">
             <FileText size={16} />
-            Resume
+            {t('resume')}
           </a>
         </div>
         <WorkSection />

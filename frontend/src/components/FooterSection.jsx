@@ -1,5 +1,7 @@
 import React from 'react'
 import { clickAudio, hoverAudio } from '../utils/SoundPlay.js'
+import { useSettings } from '../hooks/useSettings.js'
+import Rich from './Rich.jsx'
 
 const socials = [
   { label: 'LinkedIn', href: 'https://linkedin.com/in/tanmayananda-sahoo', icon: (
@@ -43,19 +45,20 @@ const socials = [
 ]
 
 const FooterSection = () => {
-  const [currentTime, setCurrentTime] = React.useState(() => new Date().toLocaleTimeString())
+  const { t } = useSettings()
+  const [currentTime, setCurrentTime] = React.useState(() => new Date().toLocaleTimeString('en-IN'))
 
   React.useEffect(() => {
-    const timer = setInterval(() => setCurrentTime(new Date().toLocaleTimeString()), 1000)
+    const timer = setInterval(() => setCurrentTime(new Date().toLocaleTimeString('en-IN')), 1000)
     return () => clearInterval(timer)
   }, [])
 
   return (
     <footer className="footer-section">
-      <div className="time"><span className="strong">{currentTime}</span> in India</div>
+      <div className="time">{t('footer.prefix')}<span className="strong">{currentTime}</span>{t('footer.suffix')}</div>
       <p className="footer-text">
-        this is the <span>office</span>. you get every <span>detail</span> here about me.<br />
-        access all the social media below.
+        <Rich text={t('footer.text')} emClass="" /><br />
+        {t('footer.text2')}
       </p>
       <div className="social-medias">
         {socials.map(({ label, href, icon }) => (

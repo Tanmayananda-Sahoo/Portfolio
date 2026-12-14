@@ -1,4 +1,5 @@
 import CardScatter from "./CardScatter.jsx";
+import { useSettings } from "../hooks/useSettings.js";
 
 const dates = [
   { id: 1, src:"https://res.cloudinary.com/dl7crwyee/image/upload/v1787504312/me_xa6qfi.jpg"},
@@ -9,10 +10,11 @@ const dates = [
 ];
 
 const OffScreen = () => {
+  const { t } = useSettings();
   return (
     <div className='off-screen'>
         <div className="off-screen-header">
-            Off screen
+            {t('off.title')}
         </div>
         <div className='off-screen-img-section'>
             <CardScatter cards={dates} />

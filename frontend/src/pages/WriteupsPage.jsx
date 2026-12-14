@@ -4,22 +4,24 @@ import Navbar from '../components/Navbar.jsx'
 import FooterSection from '../components/FooterSection.jsx'
 import { hoverAudio } from '../utils/SoundPlay.js'
 import { writeups } from '../data/writeups.js'
+import { useSettings } from '../hooks/useSettings.js'
 
 const WriteupsPage = () => {
-  const platforms = ['All', ...new Set(writeups.map((w) => w.platform).filter(Boolean))]
-  const [platform, setPlatform] = React.useState('All')
-  const shown = platform === 'All' ? writeups : writeups.filter((w) => w.platform === platform)
+  const { t } = useSettings()
+  const platforms = ['all', ...new Set(writeups.map((w) => w.platform).filter(Boolean))]
+  const [platform, setPlatform] = React.useState('all')
+  const shown = platform === 'all' ? writeups : writeups.filter((w) => w.platform === platform)
   return (
     <>
       <Navbar />
       <div className="home-page">
         <div className="page-content">
-          <h4 className="home-page-header">Writeups</h4>
-          <p className="home-page-subheader">rooms and challenges i've solved, with what i learned.</p>
+          <h4 className="home-page-header">{t('writeups.title')}</h4>
+          <p className="home-page-subheader">{t('writeups.pageSub')}</p>
           <div className="home-page-tags-container" style={{ padding: '1rem 0' }}>
             {platforms.map((p) => (
               <button key={p} type="button" onMouseEnter={hoverAudio} onClick={() => setPlatform(p)}
-                className={`home-page-tags writeup-filter ${platform === p ? 'active' : ''}`}>{p}</button>
+                className={`home-page-tags writeup-filter ${platform === p ? 'active' : ''}`}>{p === 'all' ? t('writeups.all') : p}</button>
             ))}
           </div>
           <div className="work-section-table">
@@ -37,7 +39,7 @@ const WriteupsPage = () => {
                 </div>
               </Link>
             ))}
-            {shown.length === 0 && <p className="work-section-subheader" style={{ padding: '1rem 0' }}>nothing here yet.</p>}
+            {shown.length === 0 && <p className="work-section-subheader" style={{ padding: '1rem 0' }}>{t('writeups.empty')}</p>}
           </div>
           <FooterSection />
         </div>

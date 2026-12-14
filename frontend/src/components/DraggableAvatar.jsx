@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 
 // Adjust this import to point at your actual profile photo
 import avatarImg from '../assets/me.jpg';
+import { useSettings } from '../hooks/useSettings.js';
 
 const MAX_DRAG = 55; // how far (px) the photo can be dragged from its resting spot
 const INITIALS = 'T'; // shown on the fallback square underneath the photo
@@ -14,6 +15,7 @@ const clamp = (dx, dy) => {
 };
 
 const DraggableAvatar = () => {
+  const { t } = useSettings();
   const [dragging, setDragging] = useState(false);
   const [offset, setOffset] = useState({ x: 0, y: 0 });
   const startRef = useRef({ x: 0, y: 0 });
@@ -44,7 +46,7 @@ const DraggableAvatar = () => {
     // so the "drag me" arrow always has its own reserved space and can't get clipped
     <div className="flex flex-col mb-10">
       <div className="flex items-start gap-0.5 mb-3 text-[13px] italic text-(--muted) pointer-events-none select-none">
-        <span className="mt-0.5">drag me</span>
+        <span className="mt-0.5">{t('avatar.drag')}</span>
         <svg
           width="22"
           height="30"
