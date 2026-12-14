@@ -3,26 +3,36 @@
 /* ---------- Theme tokens ---------- */
 :root,
 :root[data-theme="dark"] {
-  --bg: #0E0E12;
-  --surface: #161619;
-  --border: #2A2A2E;
-  --text: #F2F2F4;
-  --text-soft: #BBBBC2;
-  --muted: #77777C;
-  --accent: #86A1F8;
-  --accent-soft: #1B1D2A;
+  --bg: #0C0C0E;            /* deep ink black */
+  --surface: #141416;
+  --border: #242428;
+  --text: #ECECEE;
+  --text-soft: #B4B4BA;
+  --muted: #85858C;
+  --accent: #8FA3FF;
+  --accent-soft: #171A2C;
+  --bubble-me-bg: #18181B;
+  --bubble-you-bg: #E8E7E3;
+  --bubble-you-text: #141416;
+  --card-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+  --paper: #E9DFC6;         /* stamp paper */
   color-scheme: dark;
 }
 
 :root[data-theme="light"] {
-  --bg: #FAFAF9;
-  --surface: #F0F0EE;
-  --border: #E0E0DC;
-  --text: #18181B;
-  --text-soft: #3F3F46;
-  --muted: #6B6B72;
-  --accent: #3B5BDB;
-  --accent-soft: #E7ECFD;
+  --bg: #F7F6F2;           /* warm paper white */
+  --surface: #EFEDE8;
+  --border: #E0DDD6;
+  --text: #19191C;
+  --text-soft: #46464C;
+  --muted: #6F6E75;
+  --accent: #3E59D6;
+  --accent-soft: #E6EAFB;
+  --bubble-me-bg: #ECEAE5;
+  --bubble-you-bg: #19191C;
+  --bubble-you-text: #F4F3EF;
+  --card-shadow: 0 12px 32px rgba(45, 38, 25, 0.12);
+  --paper: #E4D6AF;
   color-scheme: light;
 }
 
@@ -204,38 +214,101 @@ html.lang-switching .nav-text-link {
 .resume-btn:hover { color: var(--text); border-color: var(--muted); }
 .home-page-resume-btn-container { width: fit-content; padding-top: 0.5rem; }
 
-/* ---------- Works / table ---------- */
+/* ---------- Sections, stamps, cards ---------- */
 .work-section,
-.off-screen { padding-top: 3rem; }
+.off-screen { padding-top: 3.5rem; }
 
-.work-section-header p,
-.off-screen-header {
-  color: var(--muted);
-  letter-spacing: -0.02rem;
-}
-
-.work-section-top { padding-bottom: 1.2rem; }
-
-.work-section-column {
-  display: grid;
-  grid-template-columns: 4rem 1fr auto;
-  align-items: baseline;
-  gap: 1rem;
-  padding: 0.75rem 0;
-  border-top: 1px solid var(--border);
-  font-size: small;
-}
+.off-screen-header { color: var(--muted); letter-spacing: -0.02rem; }
 
 .year { color: var(--muted); }
-.project-name { text-align: left; }
-.status { text-align: right; overflow-wrap: anywhere; }
-.status-links { color: var(--muted); transition: color 0.2s ease; }
-a.status-links:hover { color: var(--accent); }
 
-@media (max-width: 520px) {
-  .work-section-column { grid-template-columns: 3rem 1fr; }
-  .work-section-column .status { grid-column: 2; text-align: left; }
+.section-head { display: flex; align-items: center; gap: 1.1rem; margin-bottom: 1.4rem; }
+.section-title { font-size: 1.2rem; font-weight: 500; color: var(--text); letter-spacing: -0.01em; }
+.section-sub { font-size: small; font-weight: 300; color: var(--muted); margin-top: 0.15rem; }
+
+.stamp {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 78px;
+  transform: rotate(var(--tilt, -4deg));
+  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
+.section-head:hover .stamp { transform: rotate(0deg) scale(1.05); }
+.stamp-bg { position: absolute; inset: 0; display: block; }
+.stamp-paper { fill: var(--paper); }
+.stamp-frame { fill: none; stroke: rgba(244, 236, 214, 0.5); stroke-width: 0.7; }
+.stamp-indigo .stamp-panel { fill: #28306E; }
+.stamp-rust .stamp-panel { fill: #6A2B27; }
+.stamp-forest .stamp-panel { fill: #1F4A3C; }
+.stamp-icon { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); color: #F4ECD6; }
+.stamp-no {
+  position: absolute;
+  right: 12px;
+  bottom: 11px;
+  font-family: ui-monospace, monospace;
+  font-size: 8px;
+  letter-spacing: 0.05em;
+  color: rgba(244, 236, 214, 0.75);
+}
+
+.card-list { display: flex; flex-direction: column; gap: 0.9rem; }
+
+.card {
+  display: block;
+  padding: 1.1rem 1.25rem 1rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1.1rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+a.card:hover {
+  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+  transform: translateY(-2px);
+  box-shadow: var(--card-shadow);
+}
+.card-head { display: flex; align-items: center; gap: 0.6rem; }
+.card-title { font-size: 1rem; font-weight: 500; color: var(--text); }
+.card-tag {
+  font-family: ui-monospace, monospace;
+  font-size: 0.7rem;
+  color: var(--accent);
+  background-color: var(--accent-soft);
+  border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent);
+  padding: 0.1rem 0.45rem;
+  border-radius: 0.35rem;
+}
+.card-arrow { margin-left: auto; flex: none; color: var(--muted); transition: transform 0.2s ease, color 0.2s ease; }
+a.card:hover .card-arrow { color: var(--accent); transform: translate(2px, -2px); }
+
+.card-bullets { margin-top: 0.85rem; display: flex; flex-direction: column; gap: 0.45rem; }
+.card-bullets li { position: relative; padding-left: 1.1rem; font-size: 0.85rem; line-height: 1.55; color: var(--text-soft); }
+.card-bullets li::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  top: 0.62em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background-color: var(--accent);
+}
+.card-body { margin-top: 0.7rem; font-size: 0.85rem; line-height: 1.6; color: var(--text-soft); }
+
+/* dashed footer line echoes the stamp's perforation */
+.card-foot {
+  margin-top: 0.9rem;
+  padding-top: 0.75rem;
+  border-top: 1px dashed var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.card-empty { border-style: dashed; text-align: center; font-size: 0.85rem; color: var(--muted); padding: 1.6rem 1rem; }
 
 .off-screen-img-section { display: flex; }
 
@@ -376,3 +449,105 @@ a.status-links:hover { color: var(--accent); }
 .lang-option[lang="en"] { font-family: var(--font-base); }
 .lang-option[lang="hi"] { font-family: "Noto Sans Devanagari", sans-serif; }
 .lang-option[lang="or"] { font-family: "Noto Sans Oriya", sans-serif; }
+
+
+/* ---------- Contact chat ---------- */
+.chat { padding-top: 3.5rem; min-height: 18rem; }
+.chat-thread { display: flex; flex-direction: column; gap: 0.5rem; }
+
+.bubble {
+  max-width: 84%;
+  padding: 0.65rem 1rem;
+  border-radius: 1.15rem;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  animation: bubble-in 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+.bubble-me {
+  align-self: flex-start;
+  background-color: var(--bubble-me-bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  border-bottom-left-radius: 0.3rem;
+  transform-origin: bottom left;
+}
+.bubble-you {
+  align-self: flex-end;
+  background-color: var(--bubble-you-bg);
+  color: var(--bubble-you-text);
+  border-bottom-right-radius: 0.3rem;
+  transform-origin: bottom right;
+}
+.bubble-link {
+  color: var(--accent);
+  border-bottom: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  overflow-wrap: anywhere;
+}
+.bubble-link:hover { border-bottom-color: var(--accent); }
+.bubble-arrow { display: inline-block; vertical-align: -2px; margin-left: 0.35rem; color: var(--accent); animation: nudge 1.4s ease-in-out infinite; }
+
+.typing { display: flex; gap: 0.3rem; padding: 0.85rem 1rem; }
+.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--muted);
+  animation: dot 1s ease-in-out infinite;
+}
+.typing span:nth-child(2) { animation-delay: 0.15s; }
+.typing span:nth-child(3) { animation-delay: 0.3s; }
+
+.chat-quote {
+  margin-top: 3rem;
+  text-align: center;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  line-height: 1.8;
+  color: var(--muted);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 0.8s ease 0.3s, transform 0.8s ease 0.3s;
+}
+.chat-quote.show { opacity: 1; transform: none; }
+:root[lang="hi"] .chat-quote,
+:root[lang="or"] .chat-quote { font-family: var(--font-base); font-size: 0.8rem; }
+
+@keyframes bubble-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+  30% { transform: translateY(-4px); opacity: 1; }
+}
+@keyframes nudge {
+  0%, 100% { transform: translateY(-1px); }
+  50% { transform: translateY(3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bubble, .bubble-arrow, .typing span { animation: none; }
+  .chat-quote { transition: none; }
+  .stamp, a.card { transition: none; }
+}
+
+
+/* ---------- Typewriter / "coming soon" card ---------- */
+.card-soon {
+  min-height: 9.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem 1rem;
+  text-align: center;
+}
+.tw {
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+:root[lang="hi"] .tw,
+:root[lang="or"] .tw { font-family: var(--font-base); letter-spacing: 0; }
+.tw-cursor { display: inline-block; margin-left: 0.1em; color: var(--accent); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .tw-cursor { animation: none; } }

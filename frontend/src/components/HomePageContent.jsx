@@ -5,6 +5,8 @@ import { SlotText } from "slot-text/react";
 import WorkSection from '../components/WorkSection.jsx'
 import WriteupsSection from '../components/WriteupsSection.jsx'
 import OffScreen from './OffScreen.jsx';
+import ContactChat from './ContactChat.jsx';
+import CertificationsSection from './CertificationsSection.jsx';
 import { hoverAudio } from '../utils/SoundPlay.js';
 import { Link } from 'react-router-dom';
 import DraggableAvatar from '../components/DraggableAvatar.jsx';
@@ -40,6 +42,7 @@ const HomePageContent = () => {
         <div className="home-page-desc">
           <p>{t('about.p1')} <span><Link to="https://github.com/Tanmayananda-Sahoo" style={{ "textDecoration": "none" }} target="_blank" >Github</Link></span></p>
           <p>{t('about.p2')}</p>
+          <p>{t('about.p2b')}</p>
           <p>{t('about.p3')}</p>
           <p>{t('about.p4')} <span><Link to="https://linkedin.com/in/tanmayananda-sahoo" target="_blank" style={{ 'textDecoration': 'none' }}>LinkedIn</Link></span>{t('about.p4End')}</p>
         </div>
@@ -74,7 +77,9 @@ const HomePageContent = () => {
         </div>
         <WorkSection />
         <WriteupsSection />
+        <CertificationsSection />
         <OffScreen />
+        <ContactChat />
         <FooterSection />
       </div>
     </>

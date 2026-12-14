@@ -1,35 +1,44 @@
 import { Link } from 'react-router-dom'
+import { Flag } from 'lucide-react'
 import { hoverAudio } from '../utils/SoundPlay.js'
 import { writeups } from '../data/writeups.js'
 import { useSettings } from '../hooks/useSettings.js'
+import Stamp from './Stamp.jsx'
+import SectionHead from './SectionHead.jsx'
+import Card from './Card.jsx'
 
-const WriteupsSection = ({ limit = 5 }) => {
+const WriteupsSection = ({ limit = 3 }) => {
   const { t } = useSettings()
   const items = writeups.slice(0, limit)
-  if (items.length === 0) return null
   return (
-    <div className='work-section'>
-      <div className="work-section-top">
-        <div className="work-section-header"><p>{t('writeups.title')}</p></div>
-        <div className="work-section-sub-header">
-          <p className="work-section-subheader">{t('writeups.sub')}</p>
+    <section className="work-section">
+      <SectionHead
+        stamp={<Stamp icon={Flag} tone="rust" number="02" tilt={3} />}
+        title={t('writeups.title')}
+        sub={t('writeups.sub')}
+      />
+      {items.length === 0 ? (
+        <div className="card card-empty">{t('writeups.soon')}</div>
+      ) : (
+        <div className="card-list">
+          {items.map((w) => (
+            <Card
+              key={w.slug}
+              to={`/writeups/${w.slug}`}
+              title={w.title}
+              tag={w.platform}
+              body={w.summary}
+              foot={<span>{[w.date, w.difficulty, ...w.tags].filter(Boolean).join(' · ')}</span>}
+            />
+          ))}
         </div>
-      </div>
-      <div className="work-section-table">
-        {items.map((w) => (
-          <div className="work-section-column" key={w.slug}>
-            <div className="year"><p>{w.year}</p></div>
-            <div className="project-name">
-              <Link to={`/writeups/${w.slug}`} onMouseEnter={hoverAudio} className="writeup-link">{w.title}</Link>
-            </div>
-            <div className="status"><span className="status-links">{w.platform}{w.difficulty ? ` · ${w.difficulty}` : ''}</span></div>
-          </div>
-        ))}
-      </div>
-      {writeups.length > limit && (
-        <Link to="/writeups" className="writeup-all" onMouseEnter={hoverAudio}>{t('writeups.viewAll', { n: writeups.length })}</Link>
       )}
-    </div>
+      {writeups.length > limit && (
+        <Link to="/writeups" className="writeup-all" onMouseEnter={hoverAudio}>
+          {t('writeups.viewAll', { n: writeups.length })}
+        </Link>
+      )}
+    </section>
   )
 }
 

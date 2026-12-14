@@ -1,59 +1,42 @@
-import {clickAudio, hoverAudio} from '../utils/SoundPlay.js';
-import { useSettings } from '../hooks/useSettings.js';
+import { ShieldCheck } from 'lucide-react'
+import { useSettings } from '../hooks/useSettings.js'
+import Stamp from './Stamp.jsx'
+import SectionHead from './SectionHead.jsx'
+import Card from './Card.jsx'
+
+// Edit the text for each project in src/i18n/translations.js (works.* and tag.* keys).
+const works = [
+  { year: 2026, href: 'tanmayy-beta.vercel.app', titleKey: 'works.portfolio', tagKey: 'tag.site',
+    bullets: ['works.portfolio.b1', 'works.portfolio.b2'] },
+  { year: 2026, href: 'dateflyx.vercel.app', titleKey: 'works.dateflyx', tagKey: 'tag.web',
+    bullets: ['works.dateflyx.b1', 'works.dateflyx.b2'] },
+  { year: 2024, href: 'github.com/Tanmayananda-Sahoo/NetVulnSc', titleKey: 'works.scanner', tagKey: 'tag.security',
+    bullets: ['works.scanner.b1', 'works.scanner.b2'] },
+]
 
 const WorkSection = () => {
-    const { t } = useSettings();
-    const works = [
-        {
-            "year": 2026,
-            "titleKey": "works.portfolio",
-            "status": "tanmayy-beta.vercel.app",
-            "href":"tanmayy-beta.vercel.app"
-        },
-        {
-            "year": 2026,
-            "titleKey": "works.dateflyx",
-            "status": "dateflyx.vercel.app",
-            "href":"dateflyx.vercel.app"
-        },
-        {
-            "year": 2024,
-            "titleKey": "works.scanner",
-            "status": "NetVulnSc",
-            "href":"github.com/Tanmayananda-Sahoo/NetVulnSc"
-        }
-    ]
-    return (
-        <div className='work-section'>
-            <div className="work-section-top">
-                <div className="work-section-header">
-                    <p>{t('works.title')}</p>
-                </div>
-                <div className="work-section-sub-header">
-                    <p className="work-section-subheader">{t('works.sub')}</p>
-                </div>
-            </div>
-            <div className="work-section-table">
-                {
-                    works.map((elem) => {
-                        return (
-                            <div className="work-section-column" key={elem.href}>
-                                <div className="year">
-                                    <p>{elem.year}</p>
-                                </div>
-                                <div className="project-name">
-                                    {t(elem.titleKey)}
-                                </div>
-                                <div className="status" onMouseEnter={hoverAudio} onClick={clickAudio}>
-                                    <a href={`https://${elem.href}`} target="_blank" rel="noopener noreferrer" className="status-links">{elem.status}</a>
-                                </div>
-                            </div>
-                        )
-                    })
-                }
-            </div>
-        </div>
-    )
+  const { t } = useSettings()
+  return (
+    <section className="work-section">
+      <SectionHead
+        stamp={<Stamp icon={ShieldCheck} tone="indigo" number="01" tilt={-4} />}
+        title={t('works.title')}
+        sub={t('works.sub')}
+      />
+      <div className="card-list">
+        {works.map((w) => (
+          <Card
+            key={w.href}
+            href={`https://${w.href}`}
+            title={t(w.titleKey)}
+            tag={t(w.tagKey)}
+            bullets={w.bullets.map((k) => t(k))}
+            foot={<><span>{w.year}</span><span>·</span><span>{w.href}</span></>}
+          />
+        ))}
+      </div>
+    </section>
+  )
 }
 
 export default WorkSection
